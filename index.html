@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BareAct Briefs — Indian Statutes &amp; Rulings, Distilled</title>
+    <!-- Google Fonts: Playfair Display (authoritative serif) & Inter (clean sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        navy: {
+                            DEFAULT: '#0F172A',
+                            soft: '#1E293B',
+                            muted: '#334155',
+                        },
+                        gold: {
+                            DEFAULT: '#B89352',
+                            light: '#D4B06A',
+                            muted: '#F6F0E4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base theme transitions */
+        body {
+            background-color: #FAF9F6;
+            color: #0F172A;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .dark body {
+            background-color: #0B1120;
+            color: #F1F5F9;
+        }
+
+        /* Smooth Accordion for Legal Glossary */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.35s ease, opacity 0.3s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 360px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-chevron {
+            transform: rotate(180deg);
+        }
+        .accordion-chevron {
+            transition: transform 0.3s ease;
+        }
+
+        /* Modal entrance transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.25s ease;
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Toast notification */
+        #toast {
+            transform: translateY(120%);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Hide scrollbars cleanly on horizontal mobile category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print support for Article Reader */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #reader-modal, #reader-modal * {
+                visibility: visible;
+            }
+            #reader-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #FFFFFF !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-gold/25 selection:text-navy dark:selection:bg-gold/40 dark:selection:text-white">
+
+    <!-- 1. Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-paper/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Wordmark -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy dark:bg-gold text-gold dark:text-slate-950 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Minimalist Open Book / Statute Emblem -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-navy dark:text-white">
+                            BareAct <span class="text-gold">Briefs</span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#updates" class="hover:text-navy dark:hover:text-white transition-colors">Updates</a>
+                    <a href="#glossary" class="hover:text-navy dark:hover:text-white transition-colors">Glossary</a>
+                    <a href="#about" class="hover:text-navy dark:hover:text-white transition-colors">About</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- + New Post Button -->
+                    <button id="open-composer-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-sm font-semibold bg-navy hover:bg-navy-soft dark:bg-gold dark:hover:bg-gold-light text-white dark:text-slate-950 shadow-sm transition-all hover:-translate-y-0.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>New Post</span>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle Light/Dark Mode" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-navy dark:hover:text-white transition-colors cursor-pointer">
+                        <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Links -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                <div class="flex flex-col space-y-1 text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <a href="#updates" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800">Updates</a>
+                    <a href="#glossary" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800">Glossary</a>
+                    <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800">About</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="flex-grow">
+        <!-- 2. Hero Section -->
+        <section class="pt-14 pb-12 sm:pt-20 sm:pb-14 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-white via-paper to-paper dark:from-slate-900/70 dark:via-slate-950 dark:to-slate-950">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-muted dark:bg-amber-900/25 border border-gold/30 text-gold dark:text-gold-light text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold dark:bg-gold-light"></span>
+                    Indian Legal Literacy &bull; Plain Language
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-navy dark:text-white leading-[1.18]">
+                    Indian statutes and rulings, distilled for everyday clarity.
+                </h1>
+
+                <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Readable breakdowns of Supreme Court judgments, statutory amendments, and essential citizen rights—written without dense legalese or courtroom jargon.
+                </p>
+
+                <!-- Live Search Bar -->
+                <div class="mt-9 max-w-2xl mx-auto relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                        </svg>
+                    </div>
+                    <input
+                        id="search-input"
+                        type="text"
+                        placeholder="Search by title, statute, category, or keyword (e.g., Section 54, injunction, e-signature)..."
+                        class="w-full pl-12 pr-10 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-navy dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all text-sm sm:text-base"
+                    />
+                    <button id="clear-search-btn" type="button" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-navy dark:hover:text-white cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="mt-7 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2">
+                    <button type="button" data-category="All" class="category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-navy text-white dark:bg-gold dark:text-slate-950 shadow-sm">
+                        All
+                    </button>
+                    <button type="button" data-category="Property & Civil" class="category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold/70">
+                        Property &amp; Civil
+                    </button>
+                    <button type="button" data-category="Constitutional" class="category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold/70">
+                        Constitutional
+                    </button>
+                    <button type="button" data-category="Criminal & Procedure" class="category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold/70">
+                        Criminal &amp; Procedure
+                    </button>
+                    <button type="button" data-category="Consumer & Contracts" class="category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold/70">
+                        Consumer &amp; Contracts
+                    </button>
+                    <button type="button" data-category="Court Updates" class="category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold/70">
+                        Court Updates
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Legal Updates Feed -->
+        <section id="updates" class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-gold dark:text-gold-light">Latest Dispatches</span>
+                        <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">Published Legal Briefs</h2>
+                    </div>
+                    <div class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        Showing <span id="post-count" class="font-bold text-navy dark:text-white">5</span> briefs
+                    </div>
+                </div>
+
+                <!-- Responsive Article Card Grid -->
+                <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                    <!-- Dynamically populated by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                    <svg class="w-12 h-12 mx-auto text-slate-400 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                    <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">No legal briefs match your filter</h3>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try a different keyword or switch back to "All" categories.</p>
+                    <button id="reset-filters-btn" type="button" class="mt-5 px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white dark:bg-gold dark:text-slate-950 hover:opacity-90 transition-opacity cursor-pointer">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Quick Legal Glossary Section -->
+        <section id="glossary" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-semibold text-gold dark:text-gold-light uppercase tracking-widest">Jargon Translator</span>
+                    <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">Quick Legal Glossary</h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Everyday meanings of common Latin phrases, courtroom terms, and statutory concepts.
+                    </p>
+                </div>
+
+                <!-- Glossary Search -->
+                <div class="max-w-md mx-auto mb-8 relative">
+                    <input
+                        id="glossary-search"
+                        type="text"
+                        placeholder="Search glossary terms (e.g., Caveat, Writ)..."
+                        class="w-full px-4 py-2.5 pl-10 rounded-xl bg-paper dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"
+                    />
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </div>
+
+                <!-- Expandable Accordion -->
+                <div id="glossary-list" class="space-y-3">
+                    <!-- Dynamically populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. About BareAct Briefs Section -->
+        <section id="about" class="py-16 sm:py-20 bg-paper dark:bg-slate-950">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-8 sm:p-12">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-gold dark:text-gold-light">Our Mission</span>
+                            <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">
+                                Making the bare text of the law accessible to every citizen.
+                            </h2>
+                            <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Indian statutes and court orders are often written for specialists, leaving homebuyers, freelancers, consumers, and families guessing about their basic rights. <strong>BareAct Briefs</strong> bridges that gap by pairing accurate statutory citations with clear, plain-language explanations.
+                            </p>
+                            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Every brief highlights the exact legal provision, what it means in practice, and the single key takeaway you should remember before signing a document or stepping into a dispute.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5 grid grid-cols-1 gap-4">
+                            <div class="p-4 rounded-xl bg-paper dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold dark:text-gold-light">Statute-Backed</div>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Every article cites the exact Act, section, or landmark ruling behind it.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-paper dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold dark:text-gold-light">Plain English</div>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">No archaic Latin or circular legalese—just clear, actionable reading.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-paper dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold dark:text-gold-light">Open Publishing</div>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Use <strong>+ New Post</strong> anytime to draft and store your own legal briefs locally.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Legal Disclaimer -->
+    <footer class="bg-navy dark:bg-slate-950 text-slate-300 border-t border-navy-soft dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold/20 text-gold border border-gold/30 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg font-bold text-white">BareAct <span class="text-gold">Briefs</span></span>
+                        <span class="block text-xs text-slate-400">Indian statutes and rulings, distilled for everyday clarity.</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-sm text-slate-300">
+                    <a href="#updates" class="hover:text-white transition-colors">Updates</a>
+                    <a href="#glossary" class="hover:text-white transition-colors">Glossary</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <button type="button" id="footer-new-post-btn" class="text-gold-light hover:text-white transition-colors cursor-pointer">+ New Post</button>
+                </div>
+            </div>
+
+            <!-- Standard Legal Disclaimer -->
+            <div class="mt-8 pt-6 border-t border-white/10">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-4 text-xs text-slate-300/90 leading-relaxed">
+                    <strong class="text-gold-light uppercase tracking-wider">Legal Disclaimer:</strong>
+                    BareAct Briefs provides general legal information and educational summaries of Indian statutes and court rulings for public literacy purposes only. Nothing published on this website constitutes formal legal advice, legal opinion, or creates an advocate-client relationship. Laws and judicial interpretations change over time; please consult a qualified advocate enrolled with a State Bar Council for advice tailored to your specific matter.
+                </div>
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                    <p>&copy; <span id="year">2026</span> BareAct Briefs. All rights reserved.</p>
+                    <p>Editorial Legal Literacy &bull; India</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 4. Article Reader Modal -->
+    <div id="reader-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+        <div class="modal-panel relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 no-print">
+                <div id="reader-category-badge"></div>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="copy-link-btn" type="button" title="Copy brief link" class="p-2 rounded-lg text-slate-500 hover:text-navy dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </button>
+                    <button id="print-article-btn" type="button" title="Print brief" class="p-2 rounded-lg text-slate-500 hover:text-navy dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                    </button>
+                    <button id="delete-post-btn" type="button" title="Delete post" class="hidden p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                    </button>
+                    <button id="close-reader-btn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-slate-500 hover:text-navy dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <div>
+                    <h2 id="reader-title" class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white leading-snug"></h2>
+                    <div id="reader-meta" class="mt-3 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400"></div>
+                </div>
+
+                <!-- Gold-bordered Key Takeaway Callout Box -->
+                <div class="rounded-xl bg-gold-muted/85 dark:bg-amber-900/20 border border-gold/30 border-l-4 border-l-gold p-4 sm:p-5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-gold dark:text-gold-light mb-1">Key Takeaway</div>
+                    <p id="reader-takeaway" class="text-sm sm:text-base font-medium text-navy dark:text-amber-100 leading-relaxed"></p>
+                </div>
+
+                <!-- Full Plain-Language Breakdown -->
+                <div class="space-y-4 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line" id="reader-body"></div>
+
+                <!-- Statutory References Box -->
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 sm:p-5">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy dark:text-slate-200 mb-1.5">
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span>Relevant Statutory References</span>
+                    </div>
+                    <p id="reader-statute" class="text-sm font-medium text-slate-700 dark:text-slate-300"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. "+ New Post" Composer Modal -->
+    <div id="composer-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="composer-title">
+        <div class="modal-panel w-full max-w-2xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 id="composer-title" class="font-serif text-xl font-bold text-navy dark:text-white">Publish a New Legal Brief</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Saved locally in your browser so it persists after refresh.</p>
+                </div>
+                <button id="close-composer-btn" type="button" aria-label="Close composer" class="p-2 rounded-lg text-slate-500 hover:text-navy dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="new-post-form" class="p-6 overflow-y-auto space-y-4">
+                <div>
+                    <label for="post-title" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Title *</label>
+                    <input id="post-title" type="text" required placeholder="e.g., How Zero FIRs Work Under the BNSS" class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="post-category" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Category *</label>
+                        <select id="post-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold">
+                            <option value="Property & Civil">Property &amp; Civil</option>
+                            <option value="Constitutional">Constitutional</option>
+                            <option value="Criminal & Procedure">Criminal &amp; Procedure</option>
+                            <option value="Consumer & Contracts">Consumer &amp; Contracts</option>
+                            <option value="Court Updates">Court Updates</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="post-readtime" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Reading Time *</label>
+                        <input id="post-readtime" type="text" required value="3 min read" placeholder="e.g., 3 min read" class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="post-statute" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Statutory Reference *</label>
+                    <input id="post-statute" type="text" required placeholder="e.g., Section 173, Bharatiya Nagarik Suraksha Sanhita, 2023" class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold">
+                </div>
+
+                <div>
+                    <label for="post-summary" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Plain-Language Summary *</label>
+                    <textarea id="post-summary" rows="2" required placeholder="Short 1–2 sentence overview displayed on the brief card." class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"></textarea>
+                </div>
+
+                <div>
+                    <label for="post-body" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Full Plain-Language Body *</label>
+                    <textarea id="post-body" rows="4" required placeholder="Write the full breakdown in simple, accessible language." class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"></textarea>
+                </div>
+
+                <div>
+                    <label for="post-takeaway" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Key Takeaway *</label>
+                    <textarea id="post-takeaway" rows="2" required placeholder="The single most important point a citizen should remember." class="w-full px-3.5 py-2.5 rounded-xl bg-paper dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"></textarea>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" id="cancel-composer-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy hover:bg-navy-soft dark:bg-gold dark:hover:bg-gold-light text-white dark:text-slate-950 shadow-sm transition-colors cursor-pointer">
+                        Publish Brief
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl bg-navy dark:bg-gold text-white dark:text-slate-950 text-sm font-medium shadow-xl flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-gold-light dark:text-slate-950 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <script>
+        (function () {
+            const STORAGE_POSTS = 'bareact_briefs_user_posts_v1';
+            const STORAGE_THEME = 'bareact_briefs_theme_v1';
+
+            // 5 Pre-populated Indian Legal Update Articles
+            const defaultPosts = [
+                {
+                    id: 'bb-1',
+                    title: 'Supreme Court Clarity on Unregistered GPA & Agreement to Sell',
+                    category: 'Property & Civil',
+                    date: '2026-12-19',
+                    readTime: '4 min read',
+                    statute: 'Section 54, Transfer of Property Act, 1882; Suraj Lamp & Industries v. State of Haryana',
+                    summary: 'Why a General Power of Attorney (GPA) or an Agreement to Sell alone does not transfer legal ownership of immovable property in India.',
+                    takeaway: 'Never rely solely on a GPA, Will, or Agreement to Sell to buy a house or plot. Only a duly stamped and registered Sale Deed confers legal ownership.',
+                    body: `Many property transactions in India historically relied on executing an Agreement to Sell, a General Power of Attorney (GPA), and a Will to avoid stamp duty and registration costs.
+
+The Supreme Court has repeatedly made it clear that under Section 54 of the Transfer of Property Act, 1882, a contract for sale does not create any ownership right or interest in immovable property by itself. It only gives the buyer the right to ask the seller to execute a proper Sale Deed.
+
+In plain terms, a GPA only lets you manage a property on behalf of the owner—it does not make you the owner. If the original seller passes away, faces legal recovery, or sells the same property through a registered deed to someone else, a GPA holder is left vulnerable and cannot claim clear title before banks or municipal authorities.`,
+                    isUserPost: false
+                },
+                {
+                    id: 'bb-2',
+                    title: 'Registration Act Essentials for Property Buyers (Sections 17 & 49)',
+                    category: 'Property & Civil',
+                    date: '2026-12-11',
+                    readTime: '4 min read',
+                    statute: 'Sections 17 & 49, Registration Act, 1908',
+                    summary: 'A plain-English guide to which property documents must be registered—and the serious consequences of leaving them unregistered.',
+                    takeaway: 'If a document is required to be registered under Section 17 and you skip it, Section 49 stops you from using it to prove ownership in court.',
+                    body: `Paying stamp duty is only half the process when buying or gifting property. Under Section 17 of the Registration Act, 1908, registration at the Sub-Registrar's office is mandatory for sale deeds, gift deeds, and leases exceeding 11 months.
+
+Section 49 explains what happens if you fail to register such a document: the unregistered deed cannot legally transfer the property, and a civil court cannot accept it as evidence of ownership.
+
+Always ensure your final deed is presented for registration within four months of execution, verify the Encumbrance Certificate beforehand, and keep certified copies safe for future resale or mutation.`,
+                    isUserPost: false
+                },
+                {
+                    id: 'bb-3',
+                    title: 'Specific Relief Act: Injunctions & Declaratory Suits Explained',
+                    category: 'Property & Civil',
+                    date: '2026-11-28',
+                    readTime: '5 min read',
+                    statute: 'Sections 34, 37, 38 & 39, Specific Relief Act, 1963',
+                    summary: 'What can you ask a civil court to do when someone threatens to encroach on your land, demolish a wall, or deny your legal status?',
+                    takeaway: 'A declaratory suit asks the court to officially confirm your right, while an injunction orders the other side to stop interfering or fix a wrong.',
+                    body: `When a civil dispute happens, money compensation is not always enough. That is where the Specific Relief Act, 1963 steps in with two practical remedies:
+
+1. Declaratory Suits (Section 34): If someone casts doubt over your legal right or title—for example, claiming ownership over a house you legally inherited—you can ask the court to issue a formal declaration confirming that the right belongs to you.
+
+2. Injunctions (Sections 37–39): An injunction is a court order that either stops someone from doing something harmful (prohibitory injunction, like halting illegal construction) or compels them to undo a wrong (mandatory injunction, like removing a blocked gate).
+
+To win a temporary injunction early in a case, you generally need to show a strong initial case, that you would suffer irreparable harm without protection, and that the balance of convenience favors preserving the status quo.`,
+                    isUserPost: false
+                },
+                {
+                    id: 'bb-4',
+                    title: 'Digital Contract Enforceability & E-Signatures in India',
+                    category: 'Consumer & Contracts',
+                    date: '2026-11-14',
+                    readTime: '3 min read',
+                    statute: 'Section 10A & Section 5, Information Technology Act, 2000; Indian Contract Act, 1872',
+                    summary: 'Are PDF contracts, Aadhaar e-Signs, and click-wrap terms legally binding in India? Here is what the law says—and the key exceptions.',
+                    takeaway: 'Electronic contracts and Aadhaar-based e-signatures are legally valid in India, except for excluded documents like Wills, Trusts, and Sale Deeds of immovable property.',
+                    body: `Whether you are signing a freelance offer letter, a vendor agreement, or SaaS terms online, Section 10A of the Information Technology Act, 2000 ensures that a contract cannot be rejected solely because it was formed electronically.
+
+As long as the basic ingredients of the Indian Contract Act, 1872 are present—offer, acceptance, free consent, lawful object, and consideration—an electronic contract is fully enforceable. Digital signatures and Aadhaar e-Signs offer strong legal reliability and audit trails.
+
+However, keep the First Schedule exceptions in mind: you still cannot execute a Will, a Power of Attorney, a Trust deed, or a contract for the sale/conveyance of immovable property using only an electronic signature.`,
+                    isUserPost: false
+                },
+                {
+                    id: 'bb-5',
+                    title: 'Reading a Court Order Without the Latin Jargon',
+                    category: 'Court Updates',
+                    date: '2026-10-30',
+                    readTime: '4 min read',
+                    statute: 'Article 141, Constitution of India; Civil & Criminal Practice Notes',
+                    summary: 'A practical roadmap to scanning a judgment quickly—separating background facts, core legal reasoning, and the final operative order.',
+                    takeaway: 'Skip straight to the final two paragraphs for the actual order, then read the "Issues" section to understand the exact question the judge decided.',
+                    body: `Court orders can run into dozens of pages, making them intimidating for non-lawyers. Thankfully, almost every Indian judgment follows a predictable structure:
+
+1. Cause Title & Coram: Tells you which court, which judge(s), and who the parties are.
+2. Facts & Procedural History: Summarizes what happened before the case reached this court.
+3. Issues / Questions of Law: The exact legal questions the judge needs to answer.
+4. Ratio Decidendi (Reasoning): The core legal rule that led to the decision. This is the binding part that lower courts must follow.
+5. Operative Order / Direction: Usually at the very end, starting with phrases like "In view of the above, the appeal is allowed/dismissed…"
+
+Words like "status quo" (keep things as they are), "ex parte" (order passed when one side did not appear), and "interim" (temporary) become much clearer once you know where to look.`,
+                    isUserPost: false
+                }
+            ];
+
+            // 6 Quick Legal Glossary Terms
+            const glossaryTerms = [
+                {
+                    term: 'Ratio Decidendi',
+                    definition: 'Literally "the reason for the decision." It is the core legal principle or rule established by a judge in a judgment that becomes binding precedent for future similar cases.'
+                },
+                {
+                    term: 'Injunction',
+                    definition: 'A court order that either stops someone from carrying out a specific act (like encroaching on land or publishing defamatory content) or requires them to perform a specific act.'
+                },
+                {
+                    term: 'Specific Performance',
+                    definition: 'A court remedy that directs a party who broke a contract to actually fulfill the exact promise they made (for instance, executing a promised sale deed) rather than just paying money damages.'
+                },
+                {
+                    term: 'Caveat',
+                    definition: 'A formal caution filed in court requesting that no order be passed in an expected case without first notifying the person who filed the caveat and giving them a fair hearing. Valid for 90 days.'
+                },
+                {
+                    term: 'Registered Deed',
+                    definition: 'A legal document (such as a Sale Deed or Gift Deed) that has been duly stamped and officially recorded at the Sub-Registrar’s office, creating a public record of ownership.'
+                },
+                {
+                    term: 'Writ',
+                    definition: 'A formal written order issued by a High Court (Article 226) or the Supreme Court (Article 32) to protect fundamental or legal rights—for example, directing a government authority to perform its duty.'
+                }
+            ];
+
+            const categoryStyles = {
+                'Property & Civil': 'bg-amber-100/80 text-amber-900 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700/50',
+                'Constitutional': 'bg-emerald-100/80 text-emerald-900 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-700/50',
+                'Criminal & Procedure': 'bg-rose-100/80 text-rose-900 border-rose-200 dark:bg-rose-900/30 dark:text-rose-300 dark:border-rose-700/50',
+                'Consumer & Contracts': 'bg-blue-100/80 text-blue-900 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700/50',
+                'Court Updates': 'bg-slate-200/80 text-slate-800 border-slate-300 dark:bg-slate-700/60 dark:text-slate-200 dark:border-slate-600'
+            };
+
+            let activeCategory = 'All';
+            let searchQuery = '';
+            let currentReaderPostId = null;
+
+            function getUserPosts() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_POSTS);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveUserPosts(posts) {
+                try {
+                    localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
+                } catch (e) {
+                    showToast('Unable to save post in local storage.');
+                }
+            }
+
+            function getAllPosts() {
+                return [...getUserPosts(), ...defaultPosts];
+            }
+
+            function formatDate(dateStr) {
+                if (!dateStr) return '';
+                const d = new Date(dateStr + 'T00:00:00');
+                return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            }
+
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            let toastTimer;
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-message').textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            // Render Article Cards
+            function renderPosts() {
+                const grid = document.getElementById('posts-grid');
+                const emptyState = document.getElementById('empty-state');
+                const countEl = document.getElementById('post-count');
+                const q = searchQuery.trim().toLowerCase();
+
+                const filtered = getAllPosts().filter(post => {
+                    const matchCat = activeCategory === 'All' || post.category === activeCategory;
+                    const matchQ = !q ||
+                        post.title.toLowerCase().includes(q) ||
+                        post.summary.toLowerCase().includes(q) ||
+                        post.category.toLowerCase().includes(q) ||
+                        (post.statute && post.statute.toLowerCase().includes(q)) ||
+                        post.takeaway.toLowerCase().includes(q);
+                    return matchCat && matchQ;
+                });
+
+                countEl.textContent = filtered.length;
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map(post => {
+                    const badge = categoryStyles[post.category] || categoryStyles['Court Updates'];
+                    const userTag = post.isUserPost
+                        ? `<span class="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-gold dark:text-gold-light">&bull; Your Brief</span>`
+                        : '';
+
+                    return `
+                        <article data-open-id="${post.id}" class="brief-card group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badge}">
+                                        ${escapeHTML(post.category)}
+                                    </span>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                                        ${formatDate(post.date)} &bull; ${escapeHTML(post.readTime)}${userTag}
+                                    </span>
+                                </div>
+
+                                <h3 class="font-serif text-xl font-bold text-navy dark:text-white leading-snug group-hover:text-gold dark:group-hover:text-gold-light transition-colors">
+                                    ${escapeHTML(post.title)}
+                                </h3>
+
+                                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-grow">
+                                    ${escapeHTML(post.summary)}
+                                </p>
+
+                                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                    <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy dark:text-gold-light group-hover:text-gold transition-colors">
+                                        <span>Read Brief</span>
+                                        <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.brief-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        openReaderModal(card.getAttribute('data-open-id'));
+                    });
+                });
+            }
+
+            // Render Glossary
+            function renderGlossary(filter = '') {
+                const list = document.getElementById('glossary-list');
+                const q = filter.trim().toLowerCase();
+                const items = glossaryTerms.filter(t =>
+                    !q || t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q)
+                );
+
+                if (items.length === 0) {
+                    list.innerHTML = `<p class="text-center text-sm text-slate-500 py-4">No matching terms found.</p>`;
+                    return;
+                }
+
+                list.innerHTML = items.map((item, idx) => `
+                    <div class="accordion-item ${idx === 0 && !q ? 'active' : ''} bg-paper dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-4 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition-colors cursor-pointer">
+                            <span class="font-serif text-base sm:text-lg font-bold text-navy dark:text-white">${escapeHTML(item.term)}</span>
+                            <svg class="accordion-chevron w-4 h-4 text-gold dark:text-gold-light flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-4 pt-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/70 dark:border-slate-800">
+                                ${escapeHTML(item.definition)}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                list.querySelectorAll('.accordion-trigger').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const parent = btn.closest('.accordion-item');
+                        const isActive = parent.classList.contains('active');
+                        list.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                        if (!isActive) parent.classList.add('active');
+                    });
+                });
+            }
+
+            // Reader Modal Logic
+            const readerModal = document.getElementById('reader-modal');
+            function openReaderModal(id) {
+                const post = getAllPosts().find(p => p.id === id);
+                if (!post) return;
+                currentReaderPostId = post.id;
+
+                const badge = categoryStyles[post.category] || categoryStyles['Court Updates'];
+                document.getElementById('reader-category-badge').innerHTML = `
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${badge}">
+                        ${escapeHTML(post.category)}
+                    </span>
+                `;
+                document.getElementById('reader-title').textContent = post.title;
+                document.getElementById('reader-meta').textContent = `${formatDate(post.date)} • ${post.readTime}${post.isUserPost ? ' • Published by You' : ''}`;
+                document.getElementById('reader-takeaway').textContent = post.takeaway;
+                document.getElementById('reader-body').textContent = post.body;
+                document.getElementById('reader-statute').textContent = post.statute;
+
+                document.getElementById('delete-post-btn').classList.toggle('hidden', !post.isUserPost);
+                readerModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeReaderModal() {
+                readerModal.classList.remove('open');
+                document.body.style.overflow = '';
+                currentReaderPostId = null;
+            }
+
+            document.getElementById('close-reader-btn').addEventListener('click', closeReaderModal);
+            readerModal.addEventListener('click', e => { if (e.target === readerModal) closeReaderModal(); });
+
+            document.getElementById('copy-link-btn').addEventListener('click', () => {
+                const temp = document.createElement('textarea');
+                temp.value = `${window.location.href.split('#')[0]}#brief-${currentReaderPostId || ''}`;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Brief link copied to clipboard.');
+                } catch (e) {
+                    showToast('Could not copy link.');
+                }
+                document.body.removeChild(temp);
+            });
+
+            document.getElementById('print-article-btn').addEventListener('click', () => window.print());
+
+            document.getElementById('delete-post-btn').addEventListener('click', () => {
+                if (!currentReaderPostId) return;
+                saveUserPosts(getUserPosts().filter(p => p.id !== currentReaderPostId));
+                closeReaderModal();
+                renderPosts();
+                showToast('Brief deleted.');
+            });
+
+            // Composer Modal Logic
+            const composerModal = document.getElementById('composer-modal');
+            function openComposerModal() {
+                composerModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeComposerModal() {
+                composerModal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('open-composer-btn').addEventListener('click', openComposerModal);
+            document.getElementById('footer-new-post-btn').addEventListener('click', openComposerModal);
+            document.getElementById('close-composer-btn').addEventListener('click', closeComposerModal);
+            document.getElementById('cancel-composer-btn').addEventListener('click', closeComposerModal);
+            composerModal.addEventListener('click', e => { if (e.target === composerModal) closeComposerModal(); });
+
+            document.getElementById('new-post-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const newPost = {
+                    id: 'user-' + Date.now(),
+                    title: document.getElementById('post-title').value.trim(),
+                    category: document.getElementById('post-category').value,
+                    readTime: document.getElementById('post-readtime').value.trim() || '3 min read',
+                    date: new Date().toISOString().split('T')[0],
+                    statute: document.getElementById('post-statute').value.trim(),
+                    summary: document.getElementById('post-summary').value.trim(),
+                    body: document.getElementById('post-body').value.trim(),
+                    takeaway: document.getElementById('post-takeaway').value.trim(),
+                    isUserPost: true
+                };
+
+                const existing = getUserPosts();
+                existing.unshift(newPost);
+                saveUserPosts(existing);
+
+                e.target.reset();
+                closeComposerModal();
+                activeCategory = 'All';
+                updateCategoryPills();
+                renderPosts();
+                document.getElementById('updates').scrollIntoView({ behavior: 'smooth' });
+                showToast('New legal brief published!');
+            });
+
+            // Category Pills
+            function updateCategoryPills() {
+                document.querySelectorAll('.category-pill').forEach(pill => {
+                    const selected = pill.getAttribute('data-category') === activeCategory;
+                    pill.className = selected
+                        ? 'category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-navy text-white dark:bg-gold dark:text-slate-950 shadow-sm'
+                        : 'category-pill flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold/70';
+                });
+            }
+
+            document.querySelectorAll('.category-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    activeCategory = pill.getAttribute('data-category');
+                    updateCategoryPills();
+                    renderPosts();
+                });
+            });
+
+            // Live Search
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            searchInput.addEventListener('input', e => {
+                searchQuery = e.target.value;
+                clearBtn.classList.toggle('hidden', !searchQuery);
+                renderPosts();
+            });
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearBtn.classList.add('hidden');
+                renderPosts();
+                searchInput.focus();
+            });
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearBtn.classList.add('hidden');
+                activeCategory = 'All';
+                updateCategoryPills();
+                renderPosts();
+            });
+
+            // Glossary Search
+            document.getElementById('glossary-search').addEventListener('input', e => {
+                renderGlossary(e.target.value);
+            });
+
+            // Theme Toggle with localStorage persistence
+            const htmlEl = document.documentElement;
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            function applyTheme(isDark) {
+                htmlEl.classList.toggle('dark', isDark);
+                sunIcon.classList.toggle('hidden', !isDark);
+                moonIcon.classList.toggle('hidden', isDark);
+            }
+            applyTheme(localStorage.getItem(STORAGE_THEME) === 'dark');
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const next = !htmlEl.classList.contains('dark');
+                localStorage.setItem(STORAGE_THEME, next ? 'dark' : 'light');
+                applyTheme(next);
+            });
+
+            // Mobile menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Escape closes modals
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeReaderModal();
+                    closeComposerModal();
+                }
+            });
+
+            // Init
+            document.getElementById('year').textContent = new Date().getFullYear();
+            renderPosts();
+            renderGlossary();
+        })();
+    </script>
+</body>
+</html>
